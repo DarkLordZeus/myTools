@@ -14,12 +14,8 @@ export function TeraboxLinkHelper() {
     return parseTeraboxLink(input);
   }, [input]);
 
-  const normalizedUrl =
-    "normalizedUrl" in parsed ? parsed.normalizedUrl : undefined;
 
   const shareId = "shareId" in parsed ? parsed.shareId : undefined;
-
-  const error = "error" in parsed ? parsed.error : undefined;
 
   async function fetchVideoData() {
     if (!shareId) return;
@@ -57,9 +53,6 @@ export function TeraboxLinkHelper() {
     setLoading(false);
   }
 
-  const streamUrl = shareId
-    ? `https://apis.forn.fun/tera/data.php?id=${shareId}`
-    : undefined;
 
   return (
     <div className="tool">
